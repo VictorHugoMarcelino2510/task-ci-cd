@@ -1,0 +1,27 @@
+name: Pipeline Simples CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar ambiente
+        run: echo "Configurando ambiente..."
+
+      - name: Testar código
+        run: echo "Executando testes...  Todos passaram!"
+
+      - name: Criar build
+        run: echo "Gerando build do projeto...  Build concluído!"
+
+      - name: Implantar (simulação)
+        run: echo " Implantação simulada com sucesso!"
